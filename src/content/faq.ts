@@ -5,47 +5,41 @@ export interface FaqItem {
 
 export const HOME_FAQ: FaqItem[] = [
   {
-    q: "O que é o Lotus IPTV e como funciona?",
-    a: "Lotus IPTV é uma assinatura de IPTV premium que transmite mais de 30.000 canais ao vivo, filmes e séries em 4K, Full HD e HD direto pela internet. O acesso chega por WhatsApp: você instala o aplicativo no seu aparelho, importa a lista enviada e assiste em minutos.",
+    "q": "O Quick Player realmente troca de canal mais rápido?",
+    "a": "Sim. O Quick Player usa cache otimizado e decodificação H265/HLS para reduzir o tempo de carregamento entre canais ao vivo, ideal para quem acompanha futebol e programação ao vivo."
   },
   {
-    q: "O Lotus IPTV trava ou tem buffering?",
-    a: "Não. A transmissão roda em servidores H265 de alta performance com CDN dedicada no Brasil, o que mantém a imagem fluida mesmo nos horários de maior audiência, como clássicos de futebol.",
+    "q": "Tem teste grátis no Quick Player antes de assinar?",
+    "a": "Sim, liberamos um teste completo de 4 horas pelo WhatsApp, sem cartão de crédito, para você medir o zapping e a estabilidade na sua própria conexão."
   },
   {
-    q: "Em quais aparelhos o Lotus IPTV funciona?",
-    a: "Compatível com Smart TV (Samsung, LG, Roku e Android TV), TV Box, Fire Stick, celulares Android e iPhone, computadores e receptores MAG. Aceita listas M3U e os protocolos HLS, MPEGTS e RTMP.",
+    "q": "Em quais sistemas posso instalar o Quick Player?",
+    "a": "O aplicativo roda em Android TV, Google TV, TV Box, Fire TV Stick, Smart TVs Samsung e LG compatíveis, além de celulares Android, iPhone e PC via M3U/Xtream."
   },
   {
-    q: "Posso testar o Lotus IPTV antes de assinar?",
-    a: "Pode. O teste grátis libera o catálogo completo para você validar estabilidade, qualidade 4K e variedade de canais antes de fechar qualquer plano — basta pedir pelo WhatsApp.",
+    "q": "O Quick Player funciona bem em horários de jogo ao vivo?",
+    "a": "Com servidores H265 de baixa latência e rotas otimizadas para o Brasil, o Quick Player mantém fluidez mesmo em rodadas de campeonato, desde que a internet local esteja estável."
   },
   {
-    q: "Como faço para pagar e ativar meu plano?",
-    a: "Todo o processo acontece no WhatsApp: você escolhe o plano, paga por Pix, cartão ou boleto através do link oficial e recebe o acesso ativado em poucos minutos, junto com o passo a passo de instalação.",
+    "q": "Como recebo meu login após escolher o plano?",
+    "a": "Depois da confirmação do pagamento, enviamos seu usuário, senha e URL da lista diretamente no WhatsApp junto com instruções rápidas para o Quick Player."
   },
   {
-    q: "O Lotus IPTV oferece suporte após a compra?",
-    a: "Sim. Atendimento humano todos os dias pelo WhatsApp, cobrindo instalação do player, configuração da lista, ajustes de qualidade e dúvidas sobre a renovação do seu acesso.",
-  },
+    "q": "Existe fidelidade ou multa se eu não quiser renovar?",
+    "a": "Nenhuma. Os planos são pré-pagos pelo período contratado e não há renovação automática nem multa de cancelamento."
+  }
 ];
 
 export const FULL_FAQ: FaqItem[] = [
   ...HOME_FAQ,
+  ...[
   {
-    q: "Quantos dispositivos posso usar ao mesmo tempo?",
-    a: "Cada plano Lotus IPTV acompanha uma conexão simultânea. Caso precise de mais telas, é possível adicionar pontos extras pelo mesmo WhatsApp do atendimento.",
+    "q": "Quantos dispositivos simultâneos o plano básico aceita?",
+    "a": "Todos os planos já liberam 2 telas simultâneas sem custo extra na oferta promocional."
   },
   {
-    q: "Preciso de internet rápida para usar Lotus IPTV?",
-    a: "O mínimo recomendado é 15 Mbps para conteúdo em HD e 30 Mbps para 4K. Conexão via cabo Ethernet oferece a experiência mais estável, mas o Wi-Fi 5 GHz também funciona bem.",
-  },
-  {
-    q: "O Lotus IPTV é legal?",
-    a: "O Lotus IPTV é um serviço de distribuição de listas de acesso, e cabe ao cliente utilizar o conteúdo de acordo com a legislação vigente no país.",
-  },
-  {
-    q: "Como renovar meu plano Lotus IPTV?",
-    a: "Chame no WhatsApp alguns dias antes do vencimento. A renovação é imediata e mantém todas as suas configurações, favoritos e organização de canais.",
-  },
+    "q": "O guia de programação (EPG) funciona no Quick Player?",
+    "a": "Sim, a lista já inclui EPG atualizado para você conferir horários e programas em exibição diretamente na tela do Quick Player."
+  }
+]
 ];

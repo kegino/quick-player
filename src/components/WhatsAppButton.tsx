@@ -28,7 +28,7 @@ const sizes = {
 };
 
 export function WhatsAppButton({
-  keyword = "Lotus IPTV",
+  keyword = "Quick Player",
   label,
   variant = "primary",
   size = "md",
