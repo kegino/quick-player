@@ -14,24 +14,24 @@ export interface Plan {
 }
 
 export const PLAN_FEATURES = [
-  "30.000+ Canais ao vivo",
-  "Filmes e Séries atualizados",
-  "Qualidade 4K, Full HD, HD, SD",
-  "2 telas simultâneas",
-  "Futebol e Esportes ao vivo",
-  "Desenhos e Kids",
-  "Categoria Adulto (+18)",
-  "Conteúdos Legendados e Dublados",
-  "Servidores H265 sem travamentos",
-  "Compatível M3U, MAG, HLS, MPEGTS, RTMP",
-  "Suporte humano no WhatsApp",
+  "30.000+ canais de abertura rápida",
+  "Filmes e séries com busca instantânea",
+  "4K e Full HD sem espera de buffer",
+  "2 telas zapeando ao mesmo tempo",
+  "Esporte ao vivo para alternar jogos",
+  "Desenhos que abrem na hora",
+  "Área +18 protegida por senha",
+  "Dublado e legendado no mesmo título",
+  "Sinal H265 leve e ágil",
+  "Roda liso até em TV Box simples",
+  "Atendimento ágil no WhatsApp",
 ];
 
 export const PLANS: Plan[] = [
-  { id: "mensal", name: "Mensal", price: "R$35", period: "1 mês de acesso", keyword: "Plano Mensal Quick Player" },
-  { id: "trimestral", name: "Trimestral", price: "R$100", period: "3 meses de acesso", keyword: "Plano Trimestral Quick Player" },
-  { id: "semestral", name: "Semestral", price: "R$170", period: "6 meses de acesso", keyword: "Plano Semestral Quick Player" },
-  { id: "anual", name: "Anual", price: "R$300", period: "12 meses de acesso", keyword: "Plano Anual Quick Player", featured: true, badge: "Mais escolhido" },
+  { id: "mensal", name: "Mensal", price: "R$35", period: "30 dias de zapping livre", keyword: "Plano Mensal Quick Player" },
+  { id: "trimestral", name: "Trimestral", price: "R$100", period: "90 dias de zapping livre", keyword: "Plano Trimestral Quick Player" },
+  { id: "semestral", name: "Semestral", price: "R$170", period: "180 dias de zapping livre", keyword: "Plano Semestral Quick Player" },
+  { id: "anual", name: "Anual", price: "R$300", period: "1 ano de zapping livre", keyword: "Plano Anual Quick Player", featured: true, badge: "Preferido de quem zapeia" },
 ];
 
 export function PlanCard({ plan }: { plan: Plan }) {
@@ -70,12 +70,12 @@ export function PlanCard({ plan }: { plan: Plan }) {
         <WhatsAppButton
           href={CHECKOUT_URL}
           keyword={plan.keyword}
-          label="Assinar Agora"
+          label="Ativar na hora"
           variant={plan.featured ? "primary" : "whatsapp"}
         />
         <WhatsAppButton
           keyword={`Teste ${plan.name} Quick Player`}
-          label="Fazer Teste Grátis"
+          label="Testar a troca de canal"
           variant="ghost"
           size="sm"
         />

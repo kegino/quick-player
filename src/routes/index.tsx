@@ -11,23 +11,23 @@ import { CHECKOUT_URL } from "@/lib/whatsapp";
 import { POSTS } from "@/content/posts";
 import heroBg from "@/assets/hero-bg.webp";
 
-const TITLE = "Quick Player — IPTV Premium sem travar com 30.000+ canais em 4K";
+const TITLE = "Quick Player — Troca de Canal Instantânea em 4K";
 const DESCRIPTION =
-  "Quick Player: IPTV premium com 30.000+ canais, filmes, séries, futebol e esportes em 4K. Sem travamentos, ativação em minutos e suporte humano. Teste grátis pelo WhatsApp.";
+  "Quick Player é o player feito para zapear: canal abre em segundos, sem tela preta entre um e outro. 30.000+ canais em 4K e teste grátis de 4h.";
 
 const BENEFITS = [
-  { icon: Zap, title: "Sem travamentos", desc: "Rede H265 com CDN dedicada mantém o sinal estável até nos jogos de maior audiência." },
-  { icon: Tv, title: "30.000+ canais", desc: "Grade nacional e internacional atualizada todo dia, disponível em 4K, Full HD e HD." },
-  { icon: Film, title: "Filmes e séries", desc: "Centenas de títulos em lançamento, dublado e legendado, renovados semanalmente." },
-  { icon: Trophy, title: "Futebol e esportes", desc: "Brasileirão, Champions, UFC, F1 e todos os pay-per-view incluídos na assinatura." },
-  { icon: ShieldCheck, title: "Ativação segura", desc: "Pix, cartão ou boleto via gateway protegido — acesso liberado em minutos." },
-  { icon: Headphones, title: "Suporte humano", desc: "Time real no WhatsApp todos os dias para instalar, configurar e renovar." },
+  { icon: Zap, title: "Zapping sem espera", desc: "Aperte o botão e o próximo canal já entra com imagem, sem aqueles segundos de tela preta." },
+  { icon: Tv, title: "Abertura em segundos", desc: "Do clique no ícone ao primeiro canal em instantes, mesmo em TV Box mais simples." },
+  { icon: Film, title: "Busca que responde rápido", desc: "Digite duas letras e o filme aparece: nada de rolar catálogo por minutos procurando." },
+  { icon: Trophy, title: "Dois jogos ao mesmo tempo", desc: "Alterne entre partidas no intervalo e volte a tempo do lance, sem perder o ritmo." },
+  { icon: ShieldCheck, title: "Retoma onde parou", desc: "Fechou no meio do episódio? Ao abrir de novo, a reprodução continua do mesmo ponto." },
+  { icon: Headphones, title: "Leve no aparelho", desc: "Interface enxuta que não pesa na memória da TV e mantém o controle respondendo na hora." },
 ];
 
 const STEPS = [
-  { n: "01", title: "Escolha seu plano", desc: "Decida entre os planos mensal, trimestral, semestral ou anual do Quick Player." },
-  { n: "02", title: "Confirme no WhatsApp", desc: "Envie o comprovante pelo atendimento e receba a ativação quase imediata." },
-  { n: "03", title: "Instale e aproveite", desc: "Adicione a lista no player do seu aparelho e comece a assistir em 4K." },
+  { n: "01", title: "Peça o acesso", desc: "Chame no WhatsApp e receba o teste de 4h para medir a velocidade você mesmo." },
+  { n: "02", title: "Abra e zapeie", desc: "Entre no player e passe pelos canais: sinta a troca rápida já nos primeiros minutos." },
+  { n: "03", title: "Assine sem sair da tela", desc: "Gostou da agilidade? Escolha o período e continue assistindo sem reconfigurar nada." },
 ];
 
 export const Route = createFileRoute("/")({
@@ -112,9 +112,9 @@ function Index() {
       <section className="py-20 sm:py-28">
         <div className="container-page">
           <SectionHeading
-            eyebrow="Por que Quick Player"
-            title={<>A experiência IPTV que <span className="gradient-text">você merece</span></>}
-            description="Infraestrutura própria, catálogo completo e atendimento de verdade. Teste antes de acreditar."
+            eyebrow="Velocidade em tudo"
+            title={<>Feito para quem <span className="gradient-text">não espera</span></>}
+            description="Canal que abre rápido, busca que responde e controle que obedece: o Quick Player corta cada segundo de espera."
           />
           <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {BENEFITS.map(({ icon: Icon, title, desc }) => (
@@ -134,16 +134,16 @@ function Index() {
       <section id="planos" className="py-20 sm:py-28 border-t border-white/5">
         <div className="container-page">
           <SectionHeading
-            eyebrow="Planos Quick Player"
-            title="Planos honestos, sem letras miúdas"
-            description="O mesmo catálogo premium em todos os planos — a diferença é só a duração e quanto você economiza."
+            eyebrow="Assinatura rápida"
+            title="Mesma velocidade, você escolhe o prazo"
+            description="Mensal por R$35 ou anual por R$300, sempre com 2 telas e a grade inteira em 4K liberada."
           />
           <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {PLANS.map((p) => <PlanCard key={p.id} plan={p} />)}
           </div>
           <div className="mt-10 text-center">
             <Link to="/planos" className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline">
-              Ver detalhes completos dos planos <ArrowRight className="size-4" aria-hidden="true" />
+              Ver prazos e valores <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
           </div>
         </div>
@@ -153,8 +153,8 @@ function Index() {
       <section className="py-20 sm:py-28 border-t border-white/5">
         <div className="container-page">
           <SectionHeading
-            eyebrow="Como funciona"
-            title="Ativação em 3 passos simples"
+            eyebrow="Comece em minutos"
+            title="Três passos e já está zapeando"
           />
           <div className="mt-14 grid gap-6 md:grid-cols-3">
             {STEPS.map((s) => (
@@ -176,14 +176,14 @@ function Index() {
             <div className="relative">
               <Sparkles className="mx-auto size-8 text-accent" aria-hidden="true" />
               <h2 className="mt-4 font-display text-3xl font-bold sm:text-5xl">
-                Comece agora com <span className="gradient-text">teste grátis</span>
+                Cronometre você mesmo: <span className="gradient-text">4h grátis</span>
               </h2>
               <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
-                Experimente o Quick Player sem custo e confirme por você mesmo a imagem em 4K que não trava.
+                Abra o Quick Player, troque de canal dez vezes seguidas e compare com o player que você usa hoje.
               </p>
               <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-                <WhatsAppButton keyword="Teste Grátis Quick Player" label="Quero Testar Grátis" variant="whatsapp" size="lg" />
-                <WhatsAppButton href={CHECKOUT_URL} keyword="Assinatura Quick Player" label="Assinar Agora" variant="primary" size="lg" />
+                <WhatsAppButton keyword="Teste Grátis Quick Player" label="Testar a velocidade grátis" variant="whatsapp" size="lg" />
+                <WhatsAppButton href={CHECKOUT_URL} keyword="Assinatura Quick Player" label="Assinar e zapear" variant="primary" size="lg" />
               </div>
             </div>
           </div>
@@ -194,15 +194,15 @@ function Index() {
       <section className="py-20 sm:py-28 border-t border-white/5">
         <div className="container-page">
           <SectionHeading
-            eyebrow="Perguntas frequentes"
-            title="Tudo o que você precisa saber sobre Quick Player"
+            eyebrow="Antes de zapear"
+            title="Dúvidas sobre velocidade e acesso"
           />
           <div className="mt-14">
             <FaqAccordion items={HOME_FAQ} />
             <p className="mt-8 text-center text-sm text-muted-foreground">
-              Não encontrou sua dúvida?{" "}
-              <Link to="/faq" className="text-primary hover:underline">Veja todas as perguntas</Link> ou{" "}
-              <Link to="/contato" className="text-primary hover:underline">fale conosco</Link>.
+              Sua pergunta ficou de fora?{" "}
+              <Link to="/faq" className="text-primary hover:underline">Abrir o FAQ inteiro</Link> ou{" "}
+              <Link to="/contato" className="text-primary hover:underline">pergunte no WhatsApp</Link>.
             </p>
           </div>
         </div>

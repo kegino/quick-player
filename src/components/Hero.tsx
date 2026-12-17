@@ -8,7 +8,7 @@ export function Hero() {
     <section className="relative isolate overflow-hidden pt-16">
       <img
         src={heroBg}
-        alt="Quick Player — universo cinematográfico premium com filmes, séries e canais em 4K"
+        alt="Quick Player trocando de canal instantaneamente numa TV 4K"
         width={1920}
         height={1080}
         decoding="async"
@@ -22,23 +22,23 @@ export function Hero() {
       <div className="container-page relative flex min-h-[calc(100vh-4rem)] flex-col items-center justify-center py-20 text-center sm:py-28">
         <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-xs font-medium text-muted-foreground backdrop-blur-md">
           <span className="size-2 rounded-full bg-whatsapp animate-pulse" aria-hidden="true" />
-          Servidores online — teste liberado agora
+          Troca de canal em segundos
         </div>
 
-        <h1 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-white mb-6 leading-tight">O Player IPTV Mais Rápido do Brasil em 4K e Full HD</h1>
+        <h1 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-white mb-6 leading-tight">Zapeie sem tela preta: o canal abre na hora</h1>
 
         <p className="mt-6 max-w-2xl text-lg text-muted-foreground sm:text-xl">
-          Canais ao vivo, filmes, séries e futebol em qualidade máxima, direto na sua tela. Ativação em minutos, atendimento no WhatsApp e planos a partir de <strong className="text-foreground">R$35</strong>.
+          No Quick Player, apertar o botão de canal não vira espera: são 30.000+ canais em 4K com abertura quase instantânea e planos a partir de <strong className="text-foreground">R$35</strong>.
         </p>
 
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:gap-4">
-          <WhatsAppButton keyword="Teste Grátis Quick Player" label="Fazer Teste Grátis" variant="whatsapp" size="lg" />
-          <WhatsAppButton href={CHECKOUT_URL} keyword="Assinatura Quick Player" label="Assinar Agora" variant="primary" size="lg" />
+          <WhatsAppButton keyword="Teste Grátis Quick Player" label="Zapear 4h de graça" variant="whatsapp" size="lg" />
+          <WhatsAppButton href={CHECKOUT_URL} keyword="Assinatura Quick Player" label="Quero essa velocidade" variant="primary" size="lg" />
         </div>
 
         <div className="mt-8 flex flex-col items-center gap-2">
           <p className="text-sm text-muted-foreground">
-            Ativação imediata e suporte humano no <strong className="text-foreground">Quick Player</strong>
+            Resposta rápida do controle à ativação no <strong className="text-foreground">Quick Player</strong>
           </p>
         </div>
       </div>
