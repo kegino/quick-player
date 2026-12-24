@@ -4,32 +4,21 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 
-const TITLE = "Como funciona o Quick Player — Ativação em minutos";
+const TITLE = "Como funciona o acesso ao Quick Player";
 const DESCRIPTION =
-  "Entenda como funciona o Quick Player: escolha do plano, ativação via WhatsApp, instalação do app e uso em qualquer dispositivo. Simples e rápido.";
+  "Entenda os dados de acesso, a instalação no aparelho compatível, a atualização de lista e EPG e o que conferir no teste de 4 horas.";
 
 const STEPS = [
-  { n: "01", t: "Escolha seu plano Quick Player", d: "Quatro durações disponíveis — mensal, trimestral, semestral e anual — com o mesmo catálogo." },
-  { n: "02", t: "Fale conosco no WhatsApp", d: "Realize o pagamento por Pix, cartão ou boleto e envie o comprovante ao atendimento." },
-  { n: "03", t: "Receba seus dados de acesso", d: "Chega usuário, senha e link de instalação com tutorial ilustrado passo a passo." },
-  { n: "04", t: "Instale o app compatível", d: "Escolha o player ideal para Smart TV, celular, Fire Stick, TV Box ou MAG." },
-  { n: "05", t: "Ative sua lista", d: "Cole a URL M3U no aplicativo e a grade inteira carrega em segundos, pronta para 4K." },
-  { n: "06", t: "Aproveite com suporte", d: "Dúvidas, ajustes e renovação: o time Quick Player responde no WhatsApp todos os dias." },
+  { n: "01", t: "Compare os prazos", d: "Compare mensal, trimestral, semestral e anual. Todos os prazos anunciados incluem 2 telas." },
+  { n: "02", t: "Fale conosco no WhatsApp", d: "Peça primeiro o teste de 4 horas ou siga para o checkout e confira as condições finais." },
+  { n: "03", t: "Receba seus dados de acesso", d: "Guarde servidor/URL, usuário e senha exatamente como recebidos, sem espaços no início ou no fim." },
+  { n: "04", t: "Instale o app compatível", d: "Instale somente o aplicativo indicado para o modelo e sistema do seu aparelho." },
+  { n: "05", t: "Ative sua lista", d: "Entre com os dados, atualize lista e EPG e abra canais de categorias diferentes." },
+  { n: "06", t: "Se falhar, envie o diagnóstico", d: "Se algo falhar, envie modelo do aparelho, sistema e a mensagem de erro pelo WhatsApp." },
 ];
 
 export const Route = createFileRoute("/como-funciona")({
-  head: () => ({
-    ...pageMeta({ title: TITLE, description: DESCRIPTION, path: "/como-funciona" }),
-    scripts: [{
-      type: "application/ld+json",
-      children: JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "HowTo",
-        name: "Como ativar o Quick Player",
-        step: STEPS.map((s, i) => ({ "@type": "HowToStep", position: i + 1, name: s.t, text: s.d })),
-      }),
-    }],
-  }),
+  head: () => pageMeta({ title: TITLE, description: DESCRIPTION, path: "/como-funciona" }),
   component: ComoFunciona,
 });
 
@@ -41,9 +30,10 @@ function ComoFunciona() {
       </div>
       <section className="container-page pb-20">
         <SectionHeading
+          as="h1"
           eyebrow="Como Funciona"
-          title={<>Ativação <span className="gradient-text">simples e rápida</span></>}
-          description="Do primeiro contato à tela cheia: seis passos diretos, sem cadastro complicado e com gente te ajudando."
+          title={<>Do teste à <span className="gradient-text">segunda tela</span></>}
+          description="Do pedido do teste à conferência da segunda tela, sem presumir que todo aparelho usa o mesmo aplicativo."
         />
         <ol className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {STEPS.map((s) => (

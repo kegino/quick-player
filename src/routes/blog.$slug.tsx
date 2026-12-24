@@ -38,7 +38,7 @@ export const Route = createFileRoute("/blog/$slug")({
             description: loaderData.description,
             image: loaderData.image.startsWith("http") ? loaderData.image : `${SITE_URL}${loaderData.image}`,
             datePublished: loaderData.date,
-            dateModified: loaderData.date,
+            dateModified: loaderData.updated,
             author: { "@type": "Organization", name: loaderData.author, url: SITE_URL },
             publisher: {
               "@type": "Organization",
@@ -58,18 +58,6 @@ export const Route = createFileRoute("/blog/$slug")({
               { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_URL}/blog` },
               { "@type": "ListItem", position: 3, name: loaderData.title, item: `${SITE_URL}${path}` },
             ],
-          }),
-        },
-        {
-          type: "application/ld+json",
-          children: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            mainEntity: loaderData.faq.map((f) => ({
-              "@type": "Question",
-              name: f.q,
-              acceptedAnswer: { "@type": "Answer", text: f.a },
-            })),
           }),
         },
       ],
@@ -93,7 +81,7 @@ function PostNotFound() {
 
 function PostPage() {
   const post = Route.useLoaderData();
-  const related = POSTS.filter((p) => p.slug !== post.slug).slice(0, 3);
+  const related = [...POSTS.filter((p) => p.slug !== post.slug && p.category === post.category), ...POSTS.filter((p) => p.slug !== post.slug && p.category !== post.category)].slice(0, 3);
 
   return (
     <article className="pt-24">
@@ -114,7 +102,7 @@ function PostPage() {
           <p className="mt-4 text-lg text-muted-foreground">{post.description}</p>
           <div className="mt-5 flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
             <span>{post.author}</span><span aria-hidden="true">•</span>
-            <span>{new Date(post.date).toLocaleDateString("pt-BR")}</span><span aria-hidden="true">•</span>
+            <span>Publicado em {new Date(post.date).toLocaleDateString("pt-BR")} · Atualizado em {new Date(post.updated).toLocaleDateString("pt-BR")}</span><span aria-hidden="true">•</span>
             <span className="flex items-center gap-1"><Clock className="size-3.5" aria-hidden="true" /> {post.readTime}</span>
           </div>
         </div>
@@ -142,17 +130,17 @@ function PostPage() {
         <div className="mx-auto mt-14 max-w-3xl glass-card rounded-2xl p-8 text-center relative overflow-hidden">
           <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-accent/10" aria-hidden="true" />
           <div className="relative">
-            <h2 className="font-display text-2xl font-bold sm:text-3xl">Pronto para testar o Quick Player?</h2>
-            <p className="mt-2 text-muted-foreground">Teste grátis, sem cartão, ativação em minutos.</p>
+            <h2 className="font-display text-2xl font-bold sm:text-3xl">Quer conferir no seu aparelho?</h2>
+            <p className="mt-2 text-muted-foreground">Teste grátis de 4 horas, sem cartão.</p>
             <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
-              <WhatsAppButton keyword={`Teste Quick Player via ${post.slug}`} label="Fazer Teste Grátis" variant="whatsapp" />
-              <WhatsAppButton href={CHECKOUT_URL} keyword={`Assinatura Quick Player via ${post.slug}`} label="Assinar Agora" variant="primary" />
+              <WhatsAppButton keyword={`Teste Quick Player via ${post.slug}`} label="Pedir teste de 4 horas" variant="whatsapp" />
+              <WhatsAppButton href={CHECKOUT_URL} keyword={`Assinatura Quick Player via ${post.slug}`} label="Ver checkout" variant="primary" />
             </div>
           </div>
         </div>
 
         <div className="mx-auto mt-14 max-w-3xl">
-          <h2 className="font-display text-2xl font-bold sm:text-3xl">Perguntas frequentes</h2>
+          <h2 className="font-display text-2xl font-bold sm:text-3xl">Dúvidas deste guia</h2>
           <div className="mt-6"><FaqAccordion items={post.faq} /></div>
         </div>
 

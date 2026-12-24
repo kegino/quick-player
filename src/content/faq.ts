@@ -6,27 +6,27 @@ export interface FaqItem {
 export const HOME_FAQ: FaqItem[] = [
   {
     "q": "O Quick Player realmente troca de canal mais rápido?",
-    "a": "Sim. O Quick Player usa cache otimizado e decodificação H265/HLS para reduzir o tempo de carregamento entre canais ao vivo, ideal para quem acompanha futebol e programação ao vivo."
+    "a": "A velocidade de troca depende do aparelho, da rede e do canal. Use o teste de 4 horas para medir no seu equipamento antes de assinar."
   },
   {
     "q": "Tem teste grátis no Quick Player antes de assinar?",
-    "a": "Sim, liberamos um teste completo de 4 horas pelo WhatsApp, sem cartão de crédito, para você medir o zapping e a estabilidade na sua própria conexão."
+    "a": "Sim, liberamos um teste de 4 horas pelo WhatsApp, sem cartão de crédito, para você conferir abertura, troca de canal, lista, EPG e reprodução na sua própria conexão."
   },
   {
     "q": "Em quais sistemas posso instalar o Quick Player?",
-    "a": "O aplicativo roda em Android TV, Google TV, TV Box, Fire TV Stick, Smart TVs Samsung e LG compatíveis, além de celulares Android, iPhone e PC via M3U/Xtream."
+    "a": "A instalação depende do aparelho e do aplicativo indicado para ele. Confirme modelo e sistema antes do teste; Android TV, Google TV, TV Box, Fire TV Stick, Samsung, LG, celular e PC podem usar caminhos diferentes."
   },
   {
     "q": "O Quick Player funciona bem em horários de jogo ao vivo?",
-    "a": "Com servidores H265 de baixa latência e rotas otimizadas para o Brasil, o Quick Player mantém fluidez mesmo em rodadas de campeonato, desde que a internet local esteja estável."
+    "a": "Jogos ao vivo exigem internet estável. Se travar, teste cabo ou Wi-Fi 5 GHz, reduza a qualidade e confira se outro aparelho está usando a rede."
   },
   {
     "q": "Como recebo meu login após escolher o plano?",
-    "a": "Depois da confirmação do pagamento, enviamos seu usuário, senha e URL da lista diretamente no WhatsApp junto com instruções rápidas para o Quick Player."
+    "a": "Depois da confirmação do pagamento, os dados de acesso e as instruções são enviados pelo canal de atendimento. Guarde usuário, senha e servidor sem compartilhar."
   },
   {
     "q": "Existe fidelidade ou multa se eu não quiser renovar?",
-    "a": "Nenhuma. Os planos são pré-pagos pelo período contratado e não há renovação automática nem multa de cancelamento."
+    "a": "Confira as condições exibidas no checkout antes de pagar. Não assuma renovação ou cancelamento sem ler a oferta vigente."
   }
 ];
 
@@ -35,11 +35,27 @@ export const FULL_FAQ: FaqItem[] = [
   ...[
   {
     "q": "Quantos dispositivos simultâneos o plano básico aceita?",
-    "a": "Todos os planos já liberam 2 telas simultâneas sem custo extra na oferta promocional."
+    "a": "Todos os planos deste site incluem 2 telas simultâneas."
   },
   {
     "q": "O guia de programação (EPG) funciona no Quick Player?",
-    "a": "Sim, a lista já inclui EPG atualizado para você conferir horários e programas em exibição diretamente na tela do Quick Player."
+    "a": "Quando há guia disponível para o canal, o EPG pode ser atualizado no player. Se ficar vazio, confira data/hora do aparelho, force a atualização e reinicie o aplicativo."
+  },
+  {
+    "q": "Meu código de acesso não foi aceito. O que faço?",
+    "a": "Confira servidor/URL, usuário e senha sem espaços no começo ou no fim, além da validade do acesso. Não compartilhe sua senha em grupos; se continuar falhando, peça conferência pelo WhatsApp oficial."
+  },
+  {
+    "q": "A lista não carrega ou aparece vazia. Como resolver?",
+    "a": "Reinicie o aplicativo, confira a internet, atualize a lista e libere espaço no aparelho. No Fire Stick e na TV Box, limpar o cache do aplicativo costuma ajudar."
+  },
+  {
+    "q": "A tela fica preta, mas o som continua. E agora?",
+    "a": "Alterne o decodificador entre hardware e software, teste uma qualidade menor e reinicie o aparelho. Se acontecer só em um canal, informe o nome dele ao suporte."
+  },
+  {
+    "q": "Posso trocar de aparelho depois?",
+    "a": "Sim, dentro do limite de 2 telas simultâneas. Feche o player no aparelho antigo antes de entrar no novo para não ocupar uma tela."
   }
 ]
 ];

@@ -23,7 +23,7 @@ export const Route = createFileRoute("/rss.xml")({
   <channel>
     <title>Quick Player — Blog</title>
     <link>${BASE_URL}/blog</link>
-    <description>Guias, dicas e novidades sobre IPTV, Smart TV, futebol, filmes e séries.</description>
+    <description>Guias de instalação, código de acesso, lista, EPG, cache, decodificador e rede.</description>
     <language>pt-BR</language>${items}
   </channel>
 </rss>`;

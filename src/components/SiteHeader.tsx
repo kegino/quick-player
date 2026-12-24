@@ -8,11 +8,11 @@ import { cn } from "@/lib/utils";
 const NAV = [
   { to: "/", label: "Início" },
   { to: "/planos", label: "Planos" },
-  { to: "/beneficios", label: "Benefícios" },
+  { to: "/beneficios", label: "Antes de assinar" },
   { to: "/como-funciona", label: "Como Funciona" },
   { to: "/teste", label: "Teste Grátis" },
   { to: "/faq", label: "FAQ" },
-  { to: "/blog", label: "Blog" },
+  { to: "/blog", label: "Guias" },
   { to: "/contato", label: "Contato" },
 ] as const;
 

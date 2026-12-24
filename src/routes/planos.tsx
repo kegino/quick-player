@@ -5,32 +5,14 @@ import { PlanCard, PLANS } from "@/components/PlanCard";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 
-const TITLE = "Planos Quick Player — Preços a partir de R$35/mês";
+const TITLE = "Planos Quick Player com 2 telas — R$35 a R$300";
 const DESCRIPTION =
-  "Conheça os planos Quick Player: mensal R$35, trimestral R$100, semestral R$170 e anual R$300. 30.000+ canais, 4K, futebol, filmes e séries.";
+  "Planos Quick Player com mais de 35 mil canais e conteúdos e 2 telas, feito para assistir sem travar, dependendo da internet e do aparelho: R$35 a R$300.";
 
 export const Route = createFileRoute("/planos")({
   head: () => ({
     ...pageMeta({ title: TITLE, description: DESCRIPTION, path: "/planos" }),
     scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "OfferCatalog",
-          name: "Planos Quick Player",
-          url: `${SITE_URL}/planos`,
-          itemListElement: PLANS.map((p, i) => ({
-            "@type": "Offer",
-            position: i + 1,
-            name: `Quick Player ${p.name}`,
-            price: p.price.replace("R$", ""),
-            priceCurrency: "BRL",
-            availability: "https://schema.org/InStock",
-            url: `${SITE_URL}/planos`,
-          })),
-        }),
-      },
       {
         type: "application/ld+json",
         children: JSON.stringify({
@@ -55,9 +37,10 @@ function PlanosPage() {
       </div>
       <section className="container-page pb-20">
         <SectionHeading
+          as="h1"
           eyebrow="Planos Quick Player"
-          title={<>Escolha o plano ideal <span className="gradient-text">e comece hoje</span></>}
-          description="O catálogo é idêntico em todos os planos — você só escolhe por quanto tempo quer bloquear o melhor preço."
+          title={<>Prazos e valores com <span className="gradient-text">2 telas</span></>}
+          description="Mais de 35 mil canais e conteúdos, feito para assistir sem travar, dependendo da internet e do aparelho. A diferença anunciada é o prazo; confira as condições no teste e no checkout."
         />
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {PLANS.map((p) => <PlanCard key={p.id} plan={p} />)}
@@ -65,7 +48,7 @@ function PlanosPage() {
 
         <div className="mt-16 glass-card rounded-2xl p-8 sm:p-10 text-center">
           <h2 className="font-display text-2xl font-bold sm:text-3xl">Ficou com dúvida sobre qual plano assinar?</h2>
-          <p className="mt-3 text-muted-foreground">Mande uma mensagem no WhatsApp e indicamos o plano com o melhor custo para o seu uso.</p>
+          <p className="mt-3 text-muted-foreground">Compare o custo por mês e o risco de pagar um prazo longo antes de conhecer o serviço no seu aparelho.</p>
           <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
             <WhatsAppButton keyword="Dúvidas sobre Planos Quick Player" label="Falar com atendente" variant="whatsapp" />
             <WhatsAppButton keyword="Teste Quick Player" label="Fazer Teste Grátis" variant="primary" />

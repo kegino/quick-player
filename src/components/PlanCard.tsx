@@ -1,4 +1,4 @@
-import { Check, Star } from "lucide-react";
+import { Check } from "lucide-react";
 import { WhatsAppButton } from "./WhatsAppButton";
 import { CHECKOUT_URL } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
@@ -14,24 +14,21 @@ export interface Plan {
 }
 
 export const PLAN_FEATURES = [
-  "30.000+ canais de abertura rápida",
-  "Filmes e séries com busca instantânea",
-  "4K e Full HD sem espera de buffer",
-  "2 telas zapeando ao mesmo tempo",
-  "Esporte ao vivo para alternar jogos",
-  "Desenhos que abrem na hora",
-  "Área +18 protegida por senha",
-  "Dublado e legendado no mesmo título",
-  "Sinal H265 leve e ágil",
-  "Roda liso até em TV Box simples",
-  "Atendimento ágil no WhatsApp",
+  "2 telas simultâneas",
+  "Teste de 4 horas antes de assinar",
+  "Entrada com os dados de acesso enviados",
+  "Lista e EPG para conferir no teste",
+  "Qualidade conforme canal, aparelho e internet",
+  "Áudio e legenda conforme o título",
+  "Instalação no aparelho compatível indicado",
+  "Suporte pelo WhatsApp",
 ];
 
 export const PLANS: Plan[] = [
-  { id: "mensal", name: "Mensal", price: "R$35", period: "30 dias de zapping livre", keyword: "Plano Mensal Quick Player" },
-  { id: "trimestral", name: "Trimestral", price: "R$100", period: "90 dias de zapping livre", keyword: "Plano Trimestral Quick Player" },
-  { id: "semestral", name: "Semestral", price: "R$170", period: "180 dias de zapping livre", keyword: "Plano Semestral Quick Player" },
-  { id: "anual", name: "Anual", price: "R$300", period: "1 ano de zapping livre", keyword: "Plano Anual Quick Player", featured: true, badge: "Preferido de quem zapeia" },
+  { id: "mensal", name: "Mensal", price: "R$35", period: "30 dias", keyword: "Plano Mensal Quick Player" },
+  { id: "trimestral", name: "Trimestral", price: "R$100", period: "90 dias", keyword: "Plano Trimestral Quick Player" },
+  { id: "semestral", name: "Semestral", price: "R$170", period: "180 dias", keyword: "Plano Semestral Quick Player" },
+  { id: "anual", name: "Anual", price: "R$300", period: "12 meses", keyword: "Plano Anual Quick Player", featured: true, badge: "Plano anual" },
 ];
 
 export function PlanCard({ plan }: { plan: Plan }) {
@@ -46,7 +43,7 @@ export function PlanCard({ plan }: { plan: Plan }) {
     >
       {plan.badge && (
         <span className="absolute -top-3 left-1/2 -translate-x-1/2 inline-flex items-center gap-1 rounded-full bg-primary px-3 py-1 text-xs font-semibold text-primary-foreground shadow-glow">
-          <Star className="size-3 fill-current" aria-hidden="true" /> {plan.badge}
+          {plan.badge}
         </span>
       )}
       <header className="text-center">
@@ -70,12 +67,12 @@ export function PlanCard({ plan }: { plan: Plan }) {
         <WhatsAppButton
           href={CHECKOUT_URL}
           keyword={plan.keyword}
-          label="Ativar na hora"
+          label="Assinar"
           variant={plan.featured ? "primary" : "whatsapp"}
         />
         <WhatsAppButton
           keyword={`Teste ${plan.name} Quick Player`}
-          label="Testar a troca de canal"
+          label="Testar por 4 horas"
           variant="ghost"
           size="sm"
         />

@@ -18,12 +18,12 @@ function TermosPage() {
       </div>
       <article className="container-page pb-20 mx-auto max-w-3xl">
         <h1 className="font-display text-4xl font-bold sm:text-5xl">Termos de Uso</h1>
-        <p className="mt-4 text-sm text-muted-foreground">Última atualização: 12 de outubro de 2026</p>
+        <p className="mt-4 text-sm text-muted-foreground">Última atualização: 24 de dezembro de 2026</p>
 
         <div className="mt-8 space-y-6 text-muted-foreground leading-relaxed">
           <section>
             <h2 className="font-display text-2xl font-bold text-foreground">1. Aceitação</h2>
-            <p className="mt-2">Ao contratar qualquer plano do Quick Player, você declara ter lido e concordado com estas condições e com a Política de Privacidade do site.</p>
+            <p className="mt-2">Antes de contratar, confira preço, prazo, telas, forma de pagamento, renovação e cancelamento exibidos no checkout.</p>
           </section>
           <section>
             <h2 className="font-display text-2xl font-bold text-foreground">2. Descrição do serviço</h2>
@@ -39,7 +39,7 @@ function TermosPage() {
           </section>
           <section>
             <h2 className="font-display text-2xl font-bold text-foreground">5. Suporte</h2>
-            <p className="mt-2">O atendimento técnico é prestado pelo WhatsApp, em horário estendido, incluindo fins de semana e feriados.</p>
+            <p className="mt-2">O atendimento técnico é prestado pelo WhatsApp. Envie modelo do aparelho, sistema e mensagem de erro para facilitar o diagnóstico.</p>
           </section>
           <section>
             <h2 className="font-display text-2xl font-bold text-foreground">6. Alterações</h2>

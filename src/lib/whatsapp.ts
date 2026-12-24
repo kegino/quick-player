@@ -4,7 +4,7 @@ export const CHECKOUT_URL =
 export const WHATSAPP_PHONE = "5511933821957";
 
 export function whatsappUrl(keyword: string = "Quick Player"): string {
-  const message = `OlÃ¡, Gostaria de falar sobre o ${keyword}`;
+  const message = `Olá, Gostaria de falar sobre o ${keyword}`;
   return `https://api.whatsapp.com/send?phone=${WHATSAPP_PHONE}&text=${encodeURIComponent(message)}`;
 }
 
@@ -25,7 +25,7 @@ export function buildWhatsAppUrl(message?: string): string {
 }
 
 export function whatsappLink(suffix?: string): string {
-  const base = "OlÃ¡, gostaria de falar sobre o Quick Player";
+  const base = "Olá, gostaria de falar sobre o Quick Player";
   const text = suffix ? `${base} ${suffix}` : base;
   return buildWhatsAppUrl(text);
 }
@@ -33,7 +33,7 @@ export function whatsappLink(suffix?: string): string {
 export const WA = {
   home: whatsappLink(),
   assinar: whatsappLink(),
-  teste: whatsappLink("- teste grÃ¡tis"),
+  teste: whatsappLink("- teste grátis"),
   suporte: whatsappLink("- suporte"),
   planos: whatsappLink("- planos"),
   mensal: whatsappLink("plano mensal"),
@@ -42,8 +42,8 @@ export const WA = {
   anual: whatsappLink("plano anual"),
   dispositivos: whatsappLink("- dispositivos"),
   contato: whatsappLink("- contato"),
-  faq: whatsappLink("- dÃºvidas"),
+  faq: whatsappLink("- dúvidas"),
   blog: whatsappLink("- blog"),
 };
 
-/** Checkout da Ã¡rea do cliente â€” destino dos botÃµes de assinatura. */
+/** Checkout da área do cliente â€” destino dos botões de assinatura. */

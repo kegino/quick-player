@@ -5,9 +5,9 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { POSTS } from "@/content/posts";
 
-const TITLE = "Blog Quick Player — Guias, dicas e novidades sobre IPTV";
+const TITLE = "Guias Quick Player — Instalação, código, EPG e erros";
 const DESCRIPTION =
-  "Blog Quick Player: artigos, guias e tutoriais sobre IPTV, Smart TV, futebol, filmes, séries e como aproveitar ao máximo seu serviço.";
+  "Guias práticos do Quick Player para Smart TV, Fire Stick, TV Box e celular: código de acesso, lista, EPG, cache, decodificador e rede.";
 
 export const Route = createFileRoute("/blog/")({
   head: () => pageMeta({ title: TITLE, description: DESCRIPTION, path: "/blog" }),
@@ -22,9 +22,10 @@ function BlogIndex() {
       </div>
       <section className="container-page pb-20">
         <SectionHeading
+          as="h1"
           eyebrow="Blog Quick Player"
-          title={<>Guias e novidades sobre <span className="gradient-text">IPTV</span></>}
-          description="Conteúdo prático para instalar, configurar e tirar o máximo do seu serviço de IPTV — escrito por quem atende clientes todos os dias."
+          title={<>Guias de instalação e <span className="gradient-text">diagnóstico</span></>}
+          description="Procedimentos para separar erro de acesso, lista, guia, codec e rede antes de trocar de aplicativo ou assinar."
         />
         <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {POSTS.map((post) => (
@@ -50,7 +51,7 @@ function BlogIndex() {
                 <h2 className="mt-2 font-display text-lg font-bold leading-snug group-hover:text-primary transition-colors">{post.title}</h2>
                 <p className="mt-2 text-sm text-muted-foreground line-clamp-2 flex-1">{post.description}</p>
                 <div className="mt-4 flex items-center gap-3 text-xs text-muted-foreground">
-                  <span>{new Date(post.date).toLocaleDateString("pt-BR")}</span>
+                  <span>Atualizado em {new Date(post.updated).toLocaleDateString("pt-BR")}</span>
                   <span aria-hidden="true">•</span>
                   <span className="flex items-center gap-1"><Clock className="size-3" aria-hidden="true" /> {post.readTime}</span>
                 </div>

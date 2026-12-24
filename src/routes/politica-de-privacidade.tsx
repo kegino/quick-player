@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { pageMeta } from "@/lib/seo";
 import { Breadcrumb } from "@/components/Breadcrumb";
+import { WHATSAPP_PHONE, formatPhone } from "@/lib/whatsapp";
 
 const TITLE = "Política de Privacidade — Quick Player";
 const DESCRIPTION = "Política de Privacidade do Quick Player: como tratamos seus dados pessoais, conforme a LGPD.";
@@ -18,12 +19,12 @@ function PoliticaPage() {
       </div>
       <article className="container-page pb-20 prose-content mx-auto max-w-3xl">
         <h1 className="font-display text-4xl font-bold sm:text-5xl">Política de Privacidade</h1>
-        <p className="mt-4 text-sm text-muted-foreground">Última atualização: 12 de outubro de 2026</p>
+        <p className="mt-4 text-sm text-muted-foreground">Última atualização: 24 de dezembro de 2026</p>
 
         <div className="mt-8 space-y-6 text-muted-foreground leading-relaxed">
           <section>
             <h2 className="font-display text-2xl font-bold text-foreground">1. Informações que coletamos</h2>
-            <p className="mt-2">Coletamos somente o dado indispensável para entregar o serviço: nome, contato no WhatsApp, e-mail (quando informado) e a confirmação de pagamento gerada pelo gateway — cartões nunca ficam armazenados em nossos servidores.</p>
+            <p className="mt-2">Para atendimento, teste e assinatura, podem ser tratados nome, contato, dados do aparelho informados por você e confirmações de pagamento. Não envie senha de outros serviços pelo WhatsApp.</p>
           </section>
           <section>
             <h2 className="font-display text-2xl font-bold text-foreground">2. Uso das informações</h2>
@@ -31,7 +32,7 @@ function PoliticaPage() {
           </section>
           <section>
             <h2 className="font-display text-2xl font-bold text-foreground">3. Cookies</h2>
-            <p className="mt-2">Empregamos cookies estritamente necessários ao funcionamento da página e, de forma agregada, métricas anônimas de audiência.</p>
+            <p className="mt-2">O site pode usar recursos técnicos e de medição para funcionamento e análise de acesso. Cookies e identificadores podem ser controlados nas configurações do navegador.</p>
           </section>
           <section>
             <h2 className="font-display text-2xl font-bold text-foreground">4. Seus direitos (LGPD)</h2>
@@ -39,7 +40,7 @@ function PoliticaPage() {
           </section>
           <section>
             <h2 className="font-display text-2xl font-bold text-foreground">5. Contato</h2>
-            <p className="mt-2">Em caso de dúvidas sobre este documento, fale com a nossa equipe pelo WhatsApp +55 45 99906-4377.</p>
+            <p className="mt-2">Em caso de dúvidas sobre este documento, fale pelo WhatsApp {formatPhone(WHATSAPP_PHONE)}.</p>
           </section>
         </div>
       </article>

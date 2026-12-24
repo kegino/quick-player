@@ -12,7 +12,7 @@ export function SiteFooter() {
             <span>Quick Player</span>
           </div>
           <p className="mt-4 max-w-md text-sm text-muted-foreground">
-            Quick Player entrega mais de 30.000 canais, filmes e séries em 4K, futebol ao vivo sem travar e suporte humano todos os dias pelo WhatsApp.
+            Guias para instalar, entrar com o código, atualizar lista e EPG e diagnosticar erros. Planos com 2 telas e teste de 4 horas; confira disponibilidade e qualidade no seu aparelho.
           </p>
           <div className="mt-6">
             <WhatsAppButton keyword="Quick Player" label="Falar no WhatsApp" size="sm" />
@@ -23,10 +23,10 @@ export function SiteFooter() {
           <h2 className="font-display text-sm font-semibold tracking-wider text-foreground uppercase">Navegação</h2>
           <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
             <li><Link to="/planos" className="hover:text-foreground">Planos Quick Player</Link></li>
-            <li><Link to="/beneficios" className="hover:text-foreground">Benefícios</Link></li>
+            <li><Link to="/beneficios" className="hover:text-foreground">Antes de assinar</Link></li>
             <li><Link to="/como-funciona" className="hover:text-foreground">Como Funciona</Link></li>
             <li><Link to="/teste" className="hover:text-foreground">Teste Grátis</Link></li>
-            <li><Link to="/blog" className="hover:text-foreground">Blog IPTV</Link></li>
+            <li><Link to="/blog" className="hover:text-foreground">Guias e diagnóstico</Link></li>
             <li><Link to="/faq" className="hover:text-foreground">Perguntas Frequentes</Link></li>
           </ul>
         </div>

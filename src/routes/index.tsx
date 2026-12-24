@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Zap, ShieldCheck, Tv, Film, Trophy, Headphones, Sparkles, ArrowRight } from "lucide-react";
+import { KeyRound, ListX, CalendarClock, MonitorX, Wifi, ArrowRight, ClipboardCheck } from "lucide-react";
 import { canonicalUrl, pageMeta, SITE_URL } from "@/lib/seo";
 import { Hero } from "@/components/Hero";
 import { SectionHeading } from "@/components/SectionHeading";
@@ -7,27 +7,26 @@ import { PlanCard, PLANS } from "@/components/PlanCard";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { HOME_FAQ } from "@/content/faq";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
-import { CHECKOUT_URL } from "@/lib/whatsapp";
-import { POSTS } from "@/content/posts";
-import heroBg from "@/assets/hero-bg.webp";
+import heroBg from "@/assets/blog/smart-tv.webp";
 
-const TITLE = "Quick Player — Troca de Canal Instantânea em 4K";
+const TITLE = "Quick Player — 2 Telas, Código de Acesso e Teste de 4 Horas";
 const DESCRIPTION =
-  "Quick Player é o player feito para zapear: canal abre em segundos, sem tela preta entre um e outro. 30.000+ canais em 4K e teste grátis de 4h.";
+  "Quick Player com mais de 35 mil canais e conteúdos, feito para assistir sem travar, dependendo da internet e do aparelho. Planos de 2 telas e teste de 4 horas.";
 
-const BENEFITS = [
-  { icon: Zap, title: "Zapping sem espera", desc: "Aperte o botão e o próximo canal já entra com imagem, sem aqueles segundos de tela preta." },
-  { icon: Tv, title: "Abertura em segundos", desc: "Do clique no ícone ao primeiro canal em instantes, mesmo em TV Box mais simples." },
-  { icon: Film, title: "Busca que responde rápido", desc: "Digite duas letras e o filme aparece: nada de rolar catálogo por minutos procurando." },
-  { icon: Trophy, title: "Dois jogos ao mesmo tempo", desc: "Alterne entre partidas no intervalo e volte a tempo do lance, sem perder o ritmo." },
-  { icon: ShieldCheck, title: "Retoma onde parou", desc: "Fechou no meio do episódio? Ao abrir de novo, a reprodução continua do mesmo ponto." },
-  { icon: Headphones, title: "Leve no aparelho", desc: "Interface enxuta que não pesa na memória da TV e mantém o controle respondendo na hora." },
+const DIAGNOSTICS = [
+  { icon: KeyRound, title: "Código recusado", desc: "Confira servidor, usuário, senha, espaços invisíveis e validade antes de apagar o aplicativo.", slug: "o-que-e-quick-player-iptv", label: "Conferir dados de acesso" },
+  { icon: ListX, title: "Lista vazia ou incompleta", desc: "Atualize a lista, libere espaço, limpe o cache e compare M3U com Xtream Codes.", slug: "m3u-vs-xtream-codes-no-quick-player", label: "Entender M3U e Xtream" },
+  { icon: CalendarClock, title: "EPG vazio ou atrasado", desc: "Ajuste data, hora e fuso do aparelho, force a atualização do guia e reinicie o player.", slug: "como-configurar-quick-player-smart-tv", label: "Revisar a configuração da TV" },
+  { icon: MonitorX, title: "Tela preta com som", desc: "Alterne o decodificador, baixe a qualidade e teste outro canal para separar codec de rede.", slug: "iptv-travando-como-resolver-no-quick-player", label: "Diagnosticar reprodução" },
+  { icon: Wifi, title: "Trava em horário de jogo", desc: "Meça estabilidade, perda de pacotes e uso simultâneo da rede, não só a velocidade contratada.", slug: "requisitos-internet-iptv-4k-quick-player", label: "Conferir a rede" },
+  { icon: ClipboardCheck, title: "Antes de assinar", desc: "Use as 4 horas no aparelho e no horário reais: instalação, código, lista, EPG, áudio e 2 telas.", slug: "como-fazer-teste-gratis-quick-player", label: "Seguir o protocolo de teste" },
 ];
 
-const STEPS = [
-  { n: "01", title: "Peça o acesso", desc: "Chame no WhatsApp e receba o teste de 4h para medir a velocidade você mesmo." },
-  { n: "02", title: "Abra e zapeie", desc: "Entre no player e passe pelos canais: sinta a troca rápida já nos primeiros minutos." },
-  { n: "03", title: "Assine sem sair da tela", desc: "Gostou da agilidade? Escolha o período e continue assistindo sem reconfigurar nada." },
+const TEST_PROTOCOL = [
+  ["Primeiros 15 min", "Instale o aplicativo indicado e entre com servidor, usuário e senha. Anote qualquer erro exatamente como aparece."],
+  ["Até 1 hora", "Atualize lista e EPG, abra canais de categorias diferentes e confira áudio, legenda e favoritos."],
+  ["Horário de uso real", "Assista no horário em que pretende usar, com os outros aparelhos da casa ligados."],
+  ["Segunda tela", "Abra o segundo aparelho e confirme se as 2 telas funcionam ao mesmo tempo na sua rede."],
 ];
 
 export const Route = createFileRoute("/")({
@@ -47,10 +46,11 @@ export const Route = createFileRoute("/")({
         type: "application/ld+json",
           children: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "Product",
-            name: "Quick Player — IPTV Premium",
-            category: "Streaming IPTV",
-            brand: { "@type": "Brand", name: "Quick Player" },
+            "@type": "Service",
+            name: "Planos Quick Player com 2 telas",
+            serviceType: "Acesso a serviço de streaming",
+            provider: { "@type": "Organization", name: "Quick Player", url: SITE_URL },
+            areaServed: "BR",
             description: DESCRIPTION,
             image: `${SITE_URL}/og-image.webp`,
             offers: {
@@ -60,42 +60,14 @@ export const Route = createFileRoute("/")({
               highPrice: "300",
               offerCount: PLANS.length,
               url: `${SITE_URL}/planos`,
-              availability: "https://schema.org/InStock",
               offers: PLANS.map((p) => ({
                 "@type": "Offer",
                 name: `Quick Player ${p.name}`,
                 price: p.price.replace(/[^\d]/g, ""),
                 priceCurrency: "BRL",
                 url: `${SITE_URL}/planos`,
-                availability: "https://schema.org/InStock"
         }))
         }
-        })
-        },
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: HOME_FAQ.map((f) => ({
-            "@type": "Question",
-            name: f.q,
-            acceptedAnswer: { "@type": "Answer", text: f.a }
-        }))
-        })
-        },
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "ItemList",
-          name: "Últimos artigos do blog Quick Player",
-          itemListElement: POSTS.slice(0, 6).map((p, i) => ({
-            "@type": "ListItem",
-            position: i + 1,
-            url: `${SITE_URL}/blog/${p.slug}`,
-            name: p.title
-        }))
         })
         },
     ]
@@ -108,84 +80,70 @@ function Index() {
     <>
       <Hero />
 
-      {/* Benefits */}
       <section className="py-20 sm:py-28">
         <div className="container-page">
           <SectionHeading
-            eyebrow="Velocidade em tudo"
-            title={<>Feito para quem <span className="gradient-text">não espera</span></>}
-            description="Canal que abre rápido, busca que responde e controle que obedece: o Quick Player corta cada segundo de espera."
+            eyebrow="Diagnóstico por sintoma"
+            title={<>O que está acontecendo no <span className="gradient-text">seu aparelho?</span></>}
+            description="Comece pelo erro que você vê. Cada caminho separa acesso, lista, guia, codec e rede sem trocar tudo de uma vez."
           />
           <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {BENEFITS.map(({ icon: Icon, title, desc }) => (
-              <article key={title} className="glass-card rounded-2xl p-6 transition-all hover:-translate-y-1 hover:border-primary/30">
+            {DIAGNOSTICS.map(({ icon: Icon, title, desc, slug, label }) => (
+              <article key={title} className="glass-card rounded-2xl p-6">
                 <div className="grid size-11 place-items-center rounded-xl bg-primary/15 text-primary">
                   <Icon className="size-5" aria-hidden="true" />
                 </div>
-                <h3 className="mt-4 font-display text-lg font-semibold">{title}</h3>
-                <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{desc}</p>
+                <h2 className="mt-4 font-display text-lg font-semibold">{title}</h2>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{desc}</p>
+                <Link to="/blog/$slug" params={{ slug }} className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline">
+                  {label} <ArrowRight className="size-4" aria-hidden="true" />
+                </Link>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Plans */}
-      <section id="planos" className="py-20 sm:py-28 border-t border-white/5">
+      <section className="border-t border-white/5 py-20 sm:py-28">
+        <div className="container-page grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">Protocolo das 4 horas</p>
+            <h2 className="mt-3 font-display text-3xl font-bold sm:text-4xl">Teste como você realmente assiste</h2>
+            <p className="mt-4 leading-relaxed text-muted-foreground">
+              Um teste curto em horário vazio diz pouco. Use o período para reproduzir sua rotina e só assine se código, lista, EPG, áudio e segunda tela passarem no seu aparelho.
+            </p>
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+              <WhatsAppButton keyword="Teste Grátis Quick Player" label="Pedir teste de 4 horas" variant="whatsapp" size="lg" />
+              <Link to="/teste" className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/10 px-6 py-3.5 font-semibold hover:bg-white/5">
+                Ver o roteiro completo <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+          <ol className="divide-y divide-white/10 border-y border-white/10">
+            {TEST_PROTOCOL.map(([when, what]) => (
+              <li key={when} className="grid gap-2 py-5 sm:grid-cols-[11rem_1fr] sm:gap-6">
+                <strong className="font-display">{when}</strong>
+                <span className="leading-relaxed text-muted-foreground">{what}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section id="planos" className="border-t border-white/5 py-20 sm:py-28">
         <div className="container-page">
           <SectionHeading
-            eyebrow="Assinatura rápida"
-            title="Mesma velocidade, você escolhe o prazo"
-            description="Mensal por R$35 ou anual por R$300, sempre com 2 telas e a grade inteira em 4K liberada."
+            eyebrow="Prazos e valores"
+            title="Quatro prazos, sempre com 2 telas"
+            description="Mensal por R$35, trimestral por R$100, semestral por R$170 ou anual por R$300. Confira as condições finais no checkout."
           />
           <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {PLANS.map((p) => <PlanCard key={p.id} plan={p} />)}
           </div>
           <div className="mt-10 text-center">
             <Link to="/planos" className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline">
-              Ver prazos e valores <ArrowRight className="size-4" aria-hidden="true" />
+              Comparar prazos e valores <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* How it works */}
-      <section className="py-20 sm:py-28 border-t border-white/5">
-        <div className="container-page">
-          <SectionHeading
-            eyebrow="Comece em minutos"
-            title="Três passos e já está zapeando"
-          />
-          <div className="mt-14 grid gap-6 md:grid-cols-3">
-            {STEPS.map((s) => (
-              <div key={s.n} className="relative glass-card rounded-2xl p-7">
-                <span className="font-display text-4xl font-bold gradient-text">{s.n}</span>
-                <h3 className="mt-3 font-display text-xl font-semibold">{s.title}</h3>
-                <p className="mt-2 text-sm text-muted-foreground">{s.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="py-20 sm:py-28 border-t border-white/5">
-        <div className="container-page">
-          <div className="glass-card rounded-3xl overflow-hidden relative p-10 sm:p-16 text-center">
-            <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-transparent to-accent/10" aria-hidden="true" />
-            <div className="relative">
-              <Sparkles className="mx-auto size-8 text-accent" aria-hidden="true" />
-              <h2 className="mt-4 font-display text-3xl font-bold sm:text-5xl">
-                Cronometre você mesmo: <span className="gradient-text">4h grátis</span>
-              </h2>
-              <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
-                Abra o Quick Player, troque de canal dez vezes seguidas e compare com o player que você usa hoje.
-              </p>
-              <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-                <WhatsAppButton keyword="Teste Grátis Quick Player" label="Testar a velocidade grátis" variant="whatsapp" size="lg" />
-                <WhatsAppButton href={CHECKOUT_URL} keyword="Assinatura Quick Player" label="Assinar e zapear" variant="primary" size="lg" />
-              </div>
-            </div>
           </div>
         </div>
       </section>
@@ -194,8 +152,8 @@ function Index() {
       <section className="py-20 sm:py-28 border-t border-white/5">
         <div className="container-page">
           <SectionHeading
-            eyebrow="Antes de zapear"
-            title="Dúvidas sobre velocidade e acesso"
+            eyebrow="Acesso e instalação"
+            title="Dúvidas sobre código, lista e acesso"
           />
           <div className="mt-14">
             <FaqAccordion items={HOME_FAQ} />

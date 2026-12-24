@@ -1,6 +1,6 @@
 export const SITE_URL = "https://quickplayer.website";
 export const SITE_NAME = "Quick Player";
-export const SITE_TAGLINE = "O Reprodutor de IPTV Mais Rápido e Estável em 4K e Full HD";
+export const SITE_TAGLINE = "Instalação, código de acesso e diagnóstico do player";
 
 export function absoluteUrl(path: string): string {
   if (path.startsWith("http")) return path;

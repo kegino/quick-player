@@ -6,9 +6,9 @@ import { FaqAccordion } from "@/components/FaqAccordion";
 import { FULL_FAQ } from "@/content/faq";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 
-const TITLE = "FAQ Quick Player — Perguntas frequentes sobre IPTV";
+const TITLE = "FAQ Quick Player — Código, lista, EPG e tela preta";
 const DESCRIPTION =
-  "Tire suas dúvidas sobre Quick Player: dispositivos, qualidade 4K, formas de pagamento, teste grátis, suporte e muito mais.";
+  "Respostas sobre código de acesso, lista vazia, EPG, tela preta, aparelhos, 2 telas e teste de 4 horas do Quick Player.";
 
 export const Route = createFileRoute("/faq")({
   head: () => ({
@@ -37,9 +37,10 @@ function FaqPage() {
       </div>
       <section className="container-page pb-20">
         <SectionHeading
+          as="h1"
           eyebrow="FAQ Quick Player"
           title={<>Perguntas <span className="gradient-text">frequentes</span></>}
-          description="Reunimos aqui as dúvidas mais comuns de clientes novos e antigos. Não achou a sua? O WhatsApp resolve."
+          description="Comece pelo sintoma: acesso recusado, lista que não carrega, guia vazio ou imagem que não aparece."
         />
         <div className="mt-14">
           <FaqAccordion items={FULL_FAQ} />

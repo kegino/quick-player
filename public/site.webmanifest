@@ -1,7 +1,7 @@
 {
-  "name": "Lotus IPTV",
-  "short_name": "Lotus IPTV",
-  "description": "IPTV Premium sem travar com 30.000+ canais em 4K",
+  "name": "Quick Player",
+  "short_name": "Quick Player",
+  "description": "Quick Player: planos com 2 telas e teste de 4 horas",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0b0e1a",

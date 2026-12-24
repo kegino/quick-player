@@ -5,20 +5,20 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 
-const TITLE = "Benefícios do Quick Player — Qualidade 4K sem travar";
+const TITLE = "O que conferir no Quick Player antes de assinar";
 const DESCRIPTION =
-  "Descubra os benefícios de assinar Quick Player: 4K sem travamentos, 30.000+ canais, filmes, séries, futebol, compatibilidade total e suporte humano.";
+  "Veja o que conferir no Quick Player: planos com 2 telas, teste de 4 horas, instalação, código de acesso, EPG e suporte pelo WhatsApp.";
 
 const BENEFITS = [
-  { icon: Zap, t: "Zero travamento", d: "Servidores H265 com CDN própria no Brasil — imagem fluida mesmo no 4K." },
-  { icon: Tv, t: "30.000+ canais ao vivo", d: "Grade nacional e internacional renovada diariamente, do noticiário ao esporte." },
-  { icon: Film, t: "Catálogo VOD gigante", d: "Filmes e séries em lançamento, com opções dubladas e legendadas." },
-  { icon: Trophy, t: "Todos os esportes", d: "Futebol, UFC, F1, NBA, tênis e pay-per-view em canais dedicados." },
-  { icon: MonitorPlay, t: "Compatibilidade total", d: "Roda em Smart TV, Android, iOS, Fire Stick, TV Box, MAG, PC e navegador." },
-  { icon: Globe, t: "M3U, HLS, MPEGTS, RTMP", d: "Funciona com os principais protocolos e players disponíveis no mercado." },
-  { icon: Wifi, t: "Estável mesmo em pico", d: "Capacidade dimensionada para clássicos e finais de campeonato." },
-  { icon: ShieldCheck, t: "Ativação segura", d: "Pagamento por Pix, cartão ou boleto em gateway protegido, liberação imediata." },
-  { icon: Headphones, t: "Suporte humano", d: "Pessoas de verdade respondendo no WhatsApp — nunca robôs." },
+  { icon: Zap, t: "Teste antes de assinar", d: "Use 4 horas para conferir instalação, lista, EPG e estabilidade na sua internet." },
+  { icon: Tv, t: "Canais, filmes e séries", d: "Confira no teste quais canais e títulos estão disponíveis para o seu aparelho." },
+  { icon: Film, t: "Filmes e séries", d: "Opções dubladas e legendadas conforme o título disponível." },
+  { icon: Trophy, t: "Esportes ao vivo", d: "Acompanhe a programação esportiva disponível e teste em horário de jogo." },
+  { icon: MonitorPlay, t: "Aparelhos compatíveis", d: "Smart TV, Android, iOS, Fire Stick, TV Box e PC, conforme o aplicativo indicado." },
+  { icon: Globe, t: "Formato de acesso", d: "Confirme se o aplicativo indicado usa código, Xtream Codes ou M3U e se o EPG atualiza." },
+  { icon: Wifi, t: "Confira sua rede", d: "Cabo ou Wi-Fi 5 GHz e internet estável ajudam em canais ao vivo e 4K." },
+  { icon: ShieldCheck, t: "Condições claras", d: "Confira preço, prazo, telas e forma de pagamento no checkout antes de concluir." },
+  { icon: Headphones, t: "Suporte pelo WhatsApp", d: "Envie modelo do aparelho, sistema e foto do erro para facilitar o diagnóstico." },
 ];
 
 export const Route = createFileRoute("/beneficios")({
@@ -34,9 +34,10 @@ function BeneficiosPage() {
       </div>
       <section className="container-page pb-20">
         <SectionHeading
+          as="h1"
           eyebrow="Benefícios Quick Player"
-          title={<>Tudo que faz do Quick Player a <span className="gradient-text">melhor escolha</span></>}
-          description="Mais do que uma lista de canais: infraestrutura, catálogo e atendimento pensados para quem assiste todos os dias."
+          title={<>Checklist antes de <span className="gradient-text">assinar</span></>}
+          description="Use o teste de 4 horas para conferir instalação, acesso, lista, EPG, áudio, segunda tela e reprodução na sua rede."
         />
         <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {BENEFITS.map(({ icon: Icon, t, d }) => (
@@ -54,8 +55,8 @@ function BeneficiosPage() {
           <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-transparent" aria-hidden="true" />
           <div className="relative">
             <Sparkles className="mx-auto size-8 text-accent" aria-hidden="true" />
-            <h2 className="mt-4 font-display text-3xl font-bold">Sinta a diferença Quick Player na prática</h2>
-            <p className="mt-3 text-muted-foreground">Teste sem custo e sem cadastro — a liberação acontece pelo WhatsApp em minutos.</p>
+            <h2 className="mt-4 font-display text-3xl font-bold">Faça a conferência no seu aparelho</h2>
+            <p className="mt-3 text-muted-foreground">Teste de 4 horas, sem cartão, solicitado pelo WhatsApp.</p>
             <div className="mt-6"><WhatsAppButton keyword="Teste Quick Player" label="Solicitar Teste Grátis" variant="whatsapp" size="lg" /></div>
           </div>
         </div>

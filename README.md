@@ -1,4 +1,4 @@
-# Lotus IPTV
+# Quick Player
 
 crie um projeto inicial com o nome ola mundo em ingle
 
